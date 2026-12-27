@@ -1,16 +1,18 @@
 # NNLR Music NFT Database
 
-A database system for managing local music files and their corresponding NFT metadata on the Avalanche blockchain for **Naked Nuras Loves Rave**.
+A database system for managing local music files and their corresponding NFT metadata for **Naked Nuras Loves Rave** / NLS Records.
 
 ## Overview
 
 This project provides a comprehensive solution for:
 - Indexing local music files with metadata
-- Managing NFT information on the Avalanche blockchain
+- Managing NFT information across protocols
 - Tracking ownership and transaction history
-- Organizing music collections for NFT minting
+- Organizing music collections for stamped-release minting
 
-**Experimental:** Dual-protocol support (Avalanche + NEAR) with "warpaint" artistic visual layer for non-linear creative NFTs. See [EXPERIMENTAL_NFT.md](EXPERIMENTAL_NFT.md).
+**Current focus:** Stamped Release Pipeline (Arweave permanence + IPFS/Filecoin working copies + Polygon ERC-721 serial stamps) with lean stack rewrite (Go preferred). See [LEAN_STACK_PLAN.md](LEAN_STACK_PLAN.md) on the `docs/stamped-release-lean-stack-plan` branch.
+
+Experimental dual-protocol support (Avalanche + NEAR) and warpaint visual layer remain. See [EXPERIMENTAL_NFT.md](EXPERIMENTAL_NFT.md).
 
 ## Project Structure
 
@@ -19,7 +21,10 @@ nnlr-music-nft-db/
 ├── src/
 │   ├── schema.sql           # Database schema definition
 │   ├── database.py          # Database connection management
-│   └── avalanche_client.py  # Avalanche blockchain integration
+│   ├── avalanche_client.py  # Avalanche blockchain integration (placeholder mint)
+│   ├── experimental_avalanche_nft.py
+│   ├── protocol_factory.py
+│   └── __init__.py
 ├── near-stack/              # Experimental NEAR (NEP-171) + warpaint
 │   ├── experimental-nft.js
 │   └── package.json
@@ -27,9 +32,13 @@ nnlr-music-nft-db/
 │   └── index_files.py       # File indexing script
 ├── examples/
 │   └── experimental_nft_example.py
-├── data/                    # Database storage directory
-├── tests/                   # Test files
-└── docs/                    # Additional documentation
+├── LEAN_STACK_PLAN.md      # Stamped release + lean stack plan (this branch)
+├── EXPERIMENTAL_NFT.md
+├── PUSH_CHECKLIST.md
+├── requirements.txt
+├── README.md
+├── LICENSE
+└── COPYING
 ```
 
 ## Setup
@@ -39,12 +48,13 @@ nnlr-music-nft-db/
 - Python 3.8 or higher
 - SQLite3
 - Node.js + near-api-js (for experimental NEAR)
+- Go (planned for lean stack binary)
 
 ### Installation
 
 1. Clone the repository:
 ```bash
-git clone <repository-url>
+git clone https://github.com/nonlineari/nnlr-music-nft-db.git
 cd nnlr-music-nft-db
 ```
 
@@ -63,79 +73,22 @@ python -c "from src.database import get_database; db = get_database(); db.initia
 
 ### Indexing Local Music Files
 
-To index music files from a directory:
-
 ```bash
 python scripts/index_files.py /path/to/music/directory
 ```
 
-Supported audio formats:
-- MP3 (.mp3)
-- WAV (.wav)
-- FLAC (.flac)
-- AAC (.aac)
-- M4A (.m4a)
-- OGG (.ogg)
-- WMA (.wma)
+Supported audio formats: MP3, WAV, FLAC, AAC, M4A, OGG, WMA.
 
-### Database Operations
+### Current Integration Notes
 
-The database includes the following main tables:
-
-- **music_files**: Stores local file information and metadata
-- **music_metadata**: Extended metadata (artist, title, album, etc.)
-- **nft_records**: NFT information linked to music files
-- **transactions**: Avalanche transaction history
-- **collections**: NFT collection management
-
-### Avalanche Integration
-
-The Avalanche client provides methods for:
-- Minting NFTs on Avalanche
-- Querying NFT metadata
-- Tracking transaction history
-- Managing ownership
-
-Example usage:
-
-```python
-from src.avalanche_client import get_avalanche_client
-
-client = get_avalanche_client(network="mainnet")
-# Use client methods for blockchain operations
-```
-
-## Experimental NEAR + Warpaint
-
-See EXPERIMENTAL_NFT.md for NEAR NEP-171 module and "warpaint" (non-linear artistic visual overlays for music NFTs, tying to blockcode/generative visuals).
-
-Example:
-```bash
-cd near-stack
-node -e '
-  const { getExperimentalNearNFT } = require("./experimental-nft");
-  // init and mintWithWarpaint etc.
-'
-```
+- Avalanche client mint is a placeholder (fake Keccak hash). Do not use for live mints.
+- See LEAN_STACK_PLAN.md for the target sequence: Arweave → IPFS/Filecoin → metadata JSON → Polygon ERC-721.
 
 ## Development
-
-### Running Tests
 
 ```bash
 python -m pytest tests/
 ```
-
-### Database Schema
-
-The database schema is defined in `src/schema.sql` and includes comprehensive tables for managing music files, NFT records, and blockchain transactions.
-
-## Avalanche Network
-
-This project is designed to work with the Avalanche blockchain:
-- **Mainnet**: Production environment
-- **Testnet**: Testing environment (Fuji testnet)
-- **Local**: Local development network
 
 ## Contributing
 
@@ -149,5 +102,5 @@ Dual-licensed under MIT OR GPL-3.0-or-later. See LICENSE and COPYING files for d
 
 ## Support
 
-- **Issues**: [GitHub Issues](https://github.com/YOUR_USERNAME/nnlr-music-nft-db/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/YOUR_USERNAME/nnlr-music-nft-db/discussions)
+- **Issues**: [GitHub Issues](https://github.com/nonlineari/nnlr-music-nft-db/issues)
+- **Discussions**: [GitHub Discussions](https://github.com/nonlineari/nnlr-music-nft-db/discussions)
